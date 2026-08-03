@@ -1,0 +1,6 @@
+{
+  "name": "Grow Your Money - Compound Interest Lab",
+  "description": "Interactive compound interest calculator with visualizations, presets, comparison tools, and growth challenges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

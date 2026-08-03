@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore compound interest with an interactive calculator, comparisons, and challenges."
+    />
+    <title>Grow Your Money | Compound Interest Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#calculator">Skip to calculator</a>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Grow Your Money home">
+        <span class="brand-mark" aria-hidden="true">↗</span>
+        <span>Grow Your Money</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#calculator">Calculator</a>
+        <a href="#learn">Learn</a>
+        <a href="#challenge">Challenge</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">THE POWER OF COMPOUNDING</p>
+          <h1 id="hero-title">Small steps.<br /><span>Remarkable growth.</span></h1>
+          <p class="hero-intro">
+            See how time, consistency, and compound interest can turn today's savings into
+            tomorrow's possibilities.
+          </p>
+          <a class="primary-button" href="#calculator">Start exploring <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="coin coin-one">$</div>
+          <div class="coin coin-two">$</div>
+          <div class="coin coin-three">$</div>
+          <div class="plant">
+            <span class="leaf leaf-one"></span><span class="leaf leaf-two"></span>
+            <span class="leaf leaf-three"></span><span class="leaf leaf-four"></span>
+            <span class="stem"></span><span class="pot"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="calculator-section" id="calculator" aria-labelledby="calculator-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR GROWTH LAB</p>
+            <h2 id="calculator-title">Make your money future visible.</h2>
+          </div>
+          <p>Adjust the numbers and watch every result update instantly.</p>
+        </div>
+
+        <div class="preset-bar" aria-label="Preset examples">
+          <span>Try a goal:</span>
+          <button class="preset active" data-preset="emergency" type="button">☂ Emergency fund</button>
+          <button class="preset" data-preset="college" type="button">▰ College savings</button>
+          <button class="preset" data-preset="retirement" type="button">⌂ Retirement</button>
+        </div>
+
+        <div class="calculator-grid">
+          <form class="control-panel" id="investment-form" novalidate>
+            <div class="input-heading">
+              <h3>Your starting point</h3>
+              <span>All fields update live</span>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="principal">Starting principal</label>
+                <output id="principal-output" for="principal">$2,500</output>
+              </div>
+              <input id="principal" name="principal" type="range" min="0" max="100000" step="100" value="2500" />
+              <div class="range-labels"><span>$0</span><span>$100,000</span></div>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="annual-rate">Annual interest rate</label>
+                <output id="rate-output" for="annual-rate">4.5%</output>
+              </div>
+              <input id="annual-rate" name="annualRate" type="range" min="0" max="20" step="0.1" value="4.5" />
+              <div class="range-labels"><span>0%</span><span>20%</span></div>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="years">Time to grow</label>
+                <output id="years-output" for="years">5 years</output>
+              </div>
+              <input id="years" name="years" type="range" min="1" max="50" step="1" value="5" />
+              <div class="range-labels"><span>1 year</span><span>50 years</span></div>
+            </div>
+
+            <div class="field-group contribution-field">
+              <label for="monthly-contribution">Monthly contribution <span>(optional)</span></label>
+              <div class="currency-input">
+                <span aria-hidden="true">$</span>
+                <input id="monthly-contribution" name="monthlyContribution" type="number" min="0" max="100000" step="10" value="100" inputmode="decimal" />
+              </div>
+              <p class="field-hint">Added at the end of every month</p>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+          </form>
+
+          <div class="results-panel" aria-live="polite">
+            <div class="result-hero">
+              <p>After <strong id="result-years">5 years</strong>, you could have</p>
+              <p class="future-value" id="future-value">$0</p>
+              <p class="growth-badge" id="growth-badge">↑ $0 earned in interest</p>
+            </div>
+            <div class="metric-grid">
+              <div class="metric">
+                <span class="metric-dot contributions-dot"></span>
+                <div><span>Total contributions</span><strong id="total-contributions">$0</strong></div>
+              </div>
+              <div class="metric">
+                <span class="metric-dot interest-dot"></span>
+                <div><span>Interest earned</span><strong id="total-interest">$0</strong></div>
+              </div>
+            </div>
+            <div class="chart-header">
+              <h3>Your growth over time</h3>
+              <label class="switch-label">
+                <span>Compare simple interest</span>
+                <input id="comparison-toggle" type="checkbox" role="switch" />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+            </div>
+            <div class="chart-wrap"><canvas id="growth-chart"></canvas></div>
+            <div class="comparison-summary" id="comparison-summary" hidden>
+              <span>Compound advantage after <strong id="comparison-years"></strong></span>
+              <strong id="compound-advantage"></strong>
+            </div>
+            <p class="explanation" id="explanation"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="learn-section" id="learn" aria-labelledby="learn-title">
+        <div class="formula-card">
+          <p class="eyebrow">THE SIMPLE IDEA</p>
+          <h2 id="learn-title">Your interest earns interest.</h2>
+          <p>Compound growth means each year's gains join your original money, giving the next year's growth a larger base.</p>
+          <div class="formula" aria-label="Future value equals present value times one plus rate, raised to years">
+            FV = PV × (1 + r)<sup>n</sup>
+          </div>
+        </div>
+        <div class="lesson-steps">
+          <article><span>01</span><div><h3>You plant the seed</h3><p>Your principal is the money you start with.</p></div></article>
+          <article><span>02</span><div><h3>Growth joins the balance</h3><p>Interest becomes part of the amount earning next year's return.</p></div></article>
+          <article><span>03</span><div><h3>Time does the heavy lifting</h3><p>More compounding cycles can make growth accelerate.</p></div></article>
+        </div>
+      </section>
+
+      <section class="challenge-section" id="challenge" aria-labelledby="challenge-title">
+        <div class="section-heading challenge-heading">
+          <div><p class="eyebrow">TEST YOUR INSTINCTS</p><h2 id="challenge-title">The Growth Challenge</h2></div>
+          <button id="new-challenges" class="secondary-button" type="button">↻ New questions</button>
+        </div>
+        <p class="challenge-intro">Make a prediction, then reveal the answer. A fresh set is generated each time.</p>
+        <div class="challenge-grid" id="challenge-grid"></div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">↗</span> Grow Your Money</a>
+      <p>Learn the math. Build the habit. Give your goals time.</p>
+      <p class="disclaimer">For educational purposes only. Results are estimates, not financial advice.</p>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
