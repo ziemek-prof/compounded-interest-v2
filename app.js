@@ -10,6 +10,33 @@ import {
 let ChartJS = typeof window !== 'undefined' ? window.Chart : null;
 let chart = null;
 
+const currency = new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', maximumFractionDigits: 0,
+});
+const preciseCurrency = new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
+});
+
+const presets = {
+  emergency: { principal: 2500, annualRate: 4.5, years: 5, monthlyContribution: 100 },
+  college: { principal: 5000, annualRate: 6, years: 18, monthlyContribution: 250 },
+  retirement: { principal: 15000, annualRate: 7, years: 35, monthlyContribution: 500 },
+};
+
+const $ = (selector) => document.querySelector(selector);
+const elements = {
+  form: $('#investment-form'), principal: $('#principal'), annualRate: $('#annual-rate'),
+  years: $('#years'), monthlyContribution: $('#monthly-contribution'),
+  principalOutput: $('#principal-output'), rateOutput: $('#rate-output'),
+  yearsOutput: $('#years-output'), resultYears: $('#result-years'),
+  futureValue: $('#future-value'), totalContributions: $('#total-contributions'),
+  totalInterest: $('#total-interest'), growthBadge: $('#growth-badge'),
+  explanation: $('#explanation'), comparisonToggle: $('#comparison-toggle'),
+  comparisonSummary: $('#comparison-summary'), comparisonYears: $('#comparison-years'),
+  compoundAdvantage: $('#compound-advantage'), formError: $('#form-error'),
+  challengeGrid: $('#challenge-grid'),
+};
+
 async function initChart() {
   const chartCanvas = $('#growth-chart');
   if (!chartCanvas) return;
