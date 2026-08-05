@@ -1,4 +1,3 @@
-import Chart from 'chart.js/auto';
 import {
   calculateInvestment,
   compoundInterest,
@@ -7,52 +6,46 @@ import {
   yearsToDouble,
 } from './finance.js';
 
-const currency = new Intl.NumberFormat('en-US', {
-  style: 'currency', currency: 'USD', maximumFractionDigits: 0,
-});
-const preciseCurrency = new Intl.NumberFormat('en-US', {
-  style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2,
-});
+// Resolve Chart library safely across Vite bundler and raw GitHub Pages environment
+let ChartJS = typeof window !== 'undefined' ? window.Chart : null;
+let chart = null;
 
-const presets = {
-  emergency: { principal: 2500, annualRate: 4.5, years: 5, monthlyContribution: 100 },
-  college: { principal: 5000, annualRate: 6, years: 18, monthlyContribution: 250 },
-  retirement: { principal: 15000, annualRate: 7, years: 35, monthlyContribution: 500 },
-};
+async function initChart() {
+  const chartCanvas = $('#growth-chart');
+  if (!chartCanvas) return;
 
-const $ = (selector) => document.querySelector(selector);
-const elements = {
-  form: $('#investment-form'), principal: $('#principal'), annualRate: $('#annual-rate'),
-  years: $('#years'), monthlyContribution: $('#monthly-contribution'),
-  principalOutput: $('#principal-output'), rateOutput: $('#rate-output'),
-  yearsOutput: $('#years-output'), resultYears: $('#result-years'),
-  futureValue: $('#future-value'), totalContributions: $('#total-contributions'),
-  totalInterest: $('#total-interest'), growthBadge: $('#growth-badge'),
-  explanation: $('#explanation'), comparisonToggle: $('#comparison-toggle'),
-  comparisonSummary: $('#comparison-summary'), comparisonYears: $('#comparison-years'),
-  compoundAdvantage: $('#compound-advantage'), formError: $('#form-error'),
-  challengeGrid: $('#challenge-grid'),
-};
+  if (!ChartJS) {
+    try {
+      const chartModule = await import('chart.js/auto');
+      ChartJS = chartModule.default || chartModule.Chart || window.Chart;
+    } catch (err) {
+      console.warn('Chart.js dynamic resolution:', err);
+    }
+  }
 
-const chart = new Chart($('#growth-chart'), {
-  type: 'line',
-  data: { labels: [], datasets: [] },
-  options: {
-    responsive: true, maintainAspectRatio: false,
-    interaction: { intersect: false, mode: 'index' },
-    plugins: {
-      legend: { display: false },
-      tooltip: { callbacks: { label: (context) => `${context.dataset.label}: ${currency.format(context.raw)}` } },
-    },
-    scales: {
-      x: { grid: { display: false }, title: { display: true, text: 'Year' } },
-      y: {
-        beginAtZero: true, border: { display: false },
-        ticks: { callback: (value) => value >= 1000 ? `$${Math.round(value / 1000)}k` : `$${value}` },
+  if (ChartJS && !chart) {
+    chart = new ChartJS(chartCanvas, {
+      type: 'line',
+      data: { labels: [], datasets: [] },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        interaction: { intersect: false, mode: 'index' },
+        plugins: {
+          legend: { display: false },
+          tooltip: { callbacks: { label: (context) => `${context.dataset.label}: ${currency.format(context.raw)}` } },
+        },
+        scales: {
+          x: { grid: { display: false }, title: { display: true, text: 'Year' } },
+          y: {
+            beginAtZero: true, border: { display: false },
+            ticks: { callback: (value) => value >= 1000 ? `$${Math.round(value / 1000)}k` : `$${value}` },
+          },
+        },
       },
-    },
-  },
-});
+    });
+    render();
+  }
+}
 
 function readInputs() {
   return {
@@ -74,6 +67,7 @@ function createExplanation(inputs, result) {
 }
 
 function updateChart(schedule, compare) {
+  if (!chart) return;
   const compound = {
     label: 'Compound interest', data: schedule.map((point) => point.compound),
     borderColor: '#4f46e5', backgroundColor: 'rgba(79, 70, 229, 0.08)',
@@ -126,6 +120,7 @@ function applyPreset(name) {
 const choose = (values) => values[Math.floor(Math.random() * values.length)];
 
 function generateChallenges() {
+  if (!elements.challengeGrid) return;
   const p1 = choose([500, 1000, 2000, 5000]);
   const r1 = choose([3, 5, 6, 8]);
   const y1 = choose([5, 10, 15, 20]);
@@ -147,7 +142,8 @@ function generateChallenges() {
     ['Which grows $1,000 more: 7% for 10 years, or 5% for 15 years?', `${timeBoost > rateBoost ? 'More time wins' : 'The higher rate wins'} here: ${preciseCurrency.format(Math.max(rateBoost, timeBoost))} vs. ${preciseCurrency.format(Math.min(rateBoost, timeBoost))}.`],
   ];
 
-  elements.challengeGrid.replaceChildren(...challenges.map(([question, answerText], index) => {
+  elements.challengeGrid.innerHTML = '';
+  challenges.forEach(([question, answerText], index) => {
     const article = document.createElement('article');
     article.className = 'challenge-card';
     const number = document.createElement('span');
@@ -173,15 +169,18 @@ function generateChallenges() {
       button.setAttribute('aria-expanded', String(show));
     });
     article.append(number, heading, answer, button);
-    return article;
-  }));
+    elements.challengeGrid.appendChild(article);
+  });
 }
 
-elements.form.addEventListener('input', render);
-elements.comparisonToggle.addEventListener('change', render);
+if (elements.form) elements.form.addEventListener('input', render);
+if (elements.comparisonToggle) elements.comparisonToggle.addEventListener('change', render);
 document.querySelectorAll('.preset').forEach((button) => {
   button.addEventListener('click', () => applyPreset(button.dataset.preset));
 });
-$('#new-challenges').addEventListener('click', generateChallenges);
+const newChallengesBtn = $('#new-challenges');
+if (newChallengesBtn) newChallengesBtn.addEventListener('click', generateChallenges);
+
 generateChallenges();
 render();
+initChart();

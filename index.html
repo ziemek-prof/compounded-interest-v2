@@ -15,6 +15,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#calculator">Skip to calculator</a>
@@ -172,7 +173,38 @@
           <button id="new-challenges" class="secondary-button" type="button">↻ New questions</button>
         </div>
         <p class="challenge-intro">Make a prediction, then reveal the answer. A fresh set is generated each time.</p>
-        <div class="challenge-grid" id="challenge-grid"></div>
+        <div class="challenge-grid" id="challenge-grid">
+          <article class="challenge-card">
+            <span class="challenge-number">QUESTION 01</span>
+            <h3>How much will $1,000 become after 10 years at 5%?</h3>
+            <p class="answer" id="answer-0" hidden>$1,628.89 with annual compounding.</p>
+            <button class="reveal-button" type="button" aria-expanded="false" aria-controls="answer-0">Reveal answer</button>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-number">QUESTION 02</span>
+            <h3>About how long will money take to double at 7% per year?</h3>
+            <p class="answer" id="answer-1" hidden>10.2 years. The Rule of 72 estimate is 10 years.</p>
+            <button class="reveal-button" type="button" aria-expanded="false" aria-controls="answer-1">Reveal answer</button>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-number">QUESTION 03</span>
+            <h3>Starting from $0, what will $100 a month grow to in 10 years at 6%?</h3>
+            <p class="answer" id="answer-2" hidden>$16,387.93. Consistent deposits matter.</p>
+            <button class="reveal-button" type="button" aria-expanded="false" aria-controls="answer-2">Reveal answer</button>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-number">QUESTION 04</span>
+            <h3>On $2,500 at 6% for 20 years, how much more does compounding earn than simple interest?</h3>
+            <p class="answer" id="answer-3" hidden>$2,517.84 more ($5,517.84 vs. $3,000.00).</p>
+            <button class="reveal-button" type="button" aria-expanded="false" aria-controls="answer-3">Reveal answer</button>
+          </article>
+          <article class="challenge-card">
+            <span class="challenge-number">QUESTION 05</span>
+            <h3>Which grows $1,000 more: 7% for 10 years, or 5% for 15 years?</h3>
+            <p class="answer" id="answer-4" hidden>More time wins here: $2,078.93 vs. $1,967.15.</p>
+            <button class="reveal-button" type="button" aria-expanded="false" aria-controls="answer-4">Reveal answer</button>
+          </article>
+        </div>
       </section>
     </main>
 
